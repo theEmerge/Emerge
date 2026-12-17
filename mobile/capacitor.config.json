@@ -1,0 +1,16 @@
+{
+  "appId": "com.emect.app",
+  "appName": "Emect",
+  "webDir": "www",
+  "backgroundColor": "#F4F3EF",
+  "server": {
+    "url": "https://emect.netlify.app",
+    "allowNavigation": [
+      "emect.netlify.app"
+    ],
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

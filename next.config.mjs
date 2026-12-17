@@ -9,7 +9,7 @@ const nextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/cloudinaryLoader.ts",
   },
-  // Security headers. The CSP lists exactly the outside hosts Emerge uses
+  // Security headers. The CSP lists exactly the outside hosts Emect uses
   // (Cloudinary media + uploads, Giphy, Google Fonts, Unsplash banners).
   // 'unsafe-inline' for scripts/styles is needed by Next's inline bootstrap and
   // the theme-init script; everything else (objects, framing, base tag, form
@@ -19,8 +19,8 @@ const nextConfig = {
     const csp = [
       "default-src 'self'",
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' data: https://fonts.gstatic.com",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self' data:",
       "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://*.giphy.com",
       "media-src 'self' blob: https://res.cloudinary.com",
       `connect-src 'self' https://api.cloudinary.com https://api.giphy.com${isDev ? " ws: wss:" : ""}`,
@@ -49,7 +49,7 @@ const nextConfig = {
       // API responses carry private data: never let a shared cache keep them.
       {
         source: "/api/:path*",
-        headers: [{ key: "Cache-Control", value: "no-store" }],
+        headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

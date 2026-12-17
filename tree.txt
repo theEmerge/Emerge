@@ -1,0 +1,621 @@
+Folder PATH listing
+Volume serial number is C806-D6E5
+C:\USERS\WELL\DESKTOP\EMECT\EMECT-APP\SRC
+|   middleware.ts
+|   
++---app
+|   |   apple-icon.png
+|   |   globals.css
+|   |   icon.png
+|   |   layout.tsx
+|   |   manifest.ts
+|   |   not-found.tsx
+|   |   page.tsx
+|   |   providers.tsx
+|   |   robots.ts
+|   |   sitemap.ts
+|   |   
+|   +---admin
+|   |   \---reports
+|   |           page.tsx
+|   |           
+|   +---api
+|   |   +---account
+|   |   |   +---delete
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---export
+|   |   |           route.ts
+|   |   |           
+|   |   +---activity
+|   |   |   +---comments
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---likes
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---stories
+|   |   |           route.ts
+|   |   |           
+|   |   +---admin
+|   |   |   \---reports
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       \---[id]
+|   |   |               route.ts
+|   |   |               
+|   |   +---auth
+|   |   |   \---[...nextauth]
+|   |   |           route.ts
+|   |   |           
+|   |   +---blocks
+|   |   |       route.ts
+|   |   |       
+|   |   +---close-friends
+|   |   |       route.ts
+|   |   |       
+|   |   +---communities
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---[id]
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       \---join
+|   |   |               route.ts
+|   |   |               
+|   |   +---connection
+|   |   |   +---companies
+|   |   |   |   |   route.ts
+|   |   |   |   |   
+|   |   |   |   \---[slug]
+|   |   |   |           route.ts
+|   |   |   |           
+|   |   |   +---endorse
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---events
+|   |   |   |   |   route.ts
+|   |   |   |   |   
+|   |   |   |   \---[id]
+|   |   |   |           route.ts
+|   |   |   |           
+|   |   |   +---experience
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---feed
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---jobs
+|   |   |   |   |   route.ts
+|   |   |   |   |   
+|   |   |   |   \---[id]
+|   |   |   |           route.ts
+|   |   |   |           
+|   |   |   +---network
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---profile
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---recommendations
+|   |   |           route.ts
+|   |   |           
+|   |   +---conversations
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---[id]
+|   |   |       +---messages
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       \---typing
+|   |   |               route.ts
+|   |   |               
+|   |   +---dev
+|   |   |   +---profile
+|   |   |   |   \---[handle]
+|   |   |   |           route.ts
+|   |   |   |           
+|   |   |   \---repos
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       \---[owner]
+|   |   |           \---[name]
+|   |   |               |   route.ts
+|   |   |               |   
+|   |   |               +---branches
+|   |   |               |       route.ts
+|   |   |               |       
+|   |   |               +---commits
+|   |   |               |       route.ts
+|   |   |               |       
+|   |   |               +---files
+|   |   |               |       route.ts
+|   |   |               |       
+|   |   |               +---issues
+|   |   |               |   |   route.ts
+|   |   |               |   |   
+|   |   |               |   \---[number]
+|   |   |               |           route.ts
+|   |   |               |           
+|   |   |               +---pulls
+|   |   |               |   |   route.ts
+|   |   |               |   |   
+|   |   |               |   \---[number]
+|   |   |               |           route.ts
+|   |   |               |           
+|   |   |               \---releases
+|   |   |                       route.ts
+|   |   |                       
+|   |   +---discover
+|   |   |       route.ts
+|   |   |       
+|   |   +---feed
+|   |   |       route.ts
+|   |   |       
+|   |   +---follow
+|   |   |   \---[userId]
+|   |   |           route.ts
+|   |   |           
+|   |   +---game
+|   |   |   +---channels
+|   |   |   |   \---[id]
+|   |   |   |       \---messages
+|   |   |   |               route.ts
+|   |   |   |               
+|   |   |   +---lfg
+|   |   |   |   |   route.ts
+|   |   |   |   |   
+|   |   |   |   \---[id]
+|   |   |   |           route.ts
+|   |   |   |           
+|   |   |   +---presence
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---servers
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       +---join
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       \---[id]
+|   |   |               route.ts
+|   |   |               
+|   |   +---hub
+|   |   |   +---overview
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---stats
+|   |   |           route.ts
+|   |   |           
+|   |   +---login
+|   |   |   \---start
+|   |   |           route.ts
+|   |   |           
+|   |   +---messages
+|   |   |   \---[id]
+|   |   |       \---react
+|   |   |               route.ts
+|   |   |               
+|   |   +---notifications
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---read
+|   |   |           route.ts
+|   |   |           
+|   |   +---password
+|   |   |   +---forgot
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---reset
+|   |   |           route.ts
+|   |   |           
+|   |   +---posts
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---[id]
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       +---comments
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       +---helpful
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       +---like
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       +---likes
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       +---reshare
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       \---save
+|   |   |               route.ts
+|   |   |               
+|   |   +---profile
+|   |   |       route.ts
+|   |   |       
+|   |   +---reels
+|   |   |       route.ts
+|   |   |       
+|   |   +---register
+|   |   |       route.ts
+|   |   |       
+|   |   +---reports
+|   |   |       route.ts
+|   |   |       
+|   |   +---rolls
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---archive
+|   |   |           route.ts
+|   |   |           
+|   |   +---saved
+|   |   |       route.ts
+|   |   |       
+|   |   +---stories
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---[id]
+|   |   |       +---view
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       \---views
+|   |   |               route.ts
+|   |   |               
+|   |   +---unread
+|   |   |       route.ts
+|   |   |       
+|   |   +---uploads
+|   |   |   |   route.ts
+|   |   |   |   
+|   |   |   \---sign
+|   |   |           route.ts
+|   |   |           
+|   |   +---users
+|   |   |   +---search
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   +---suggestions
+|   |   |   |       route.ts
+|   |   |   |       
+|   |   |   \---[handle]
+|   |   |       |   route.ts
+|   |   |       |   
+|   |   |       +---followers
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       +---following
+|   |   |       |       route.ts
+|   |   |       |       
+|   |   |       \---reshares
+|   |   |               route.ts
+|   |   |               
+|   |   \---verify-email
+|   |       |   route.ts
+|   |       |   
+|   |       +---otp
+|   |       |       route.ts
+|   |       |       
+|   |       +---resend
+|   |       |       route.ts
+|   |       |       
+|   |       \---status
+|   |               route.ts
+|   |               
+|   +---archive
+|   |       page.tsx
+|   |       
+|   +---connection
+|   |   |   page.tsx
+|   |   |   
+|   |   +---companies
+|   |   |   |   page.tsx
+|   |   |   |   
+|   |   |   \---[slug]
+|   |   |           page.tsx
+|   |   |           
+|   |   +---events
+|   |   |       page.tsx
+|   |   |       
+|   |   +---in
+|   |   |   \---[handle]
+|   |   |           page.tsx
+|   |   |           
+|   |   +---jobs
+|   |   |       page.tsx
+|   |   |       
+|   |   \---network
+|   |           page.tsx
+|   |           
+|   +---developer
+|   |   |   page.tsx
+|   |   |   
+|   |   +---r
+|   |   |   \---[owner]
+|   |   |       \---[repo]
+|   |   |               page.tsx
+|   |   |               
+|   |   \---u
+|   |       \---[handle]
+|   |               page.tsx
+|   |               
+|   +---discover
+|   |       page.tsx
+|   |       
+|   +---forgot-password
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   +---game
+|   |   |   page.tsx
+|   |   |   
+|   |   +---party
+|   |   |       page.tsx
+|   |   |       
+|   |   \---s
+|   |       \---[id]
+|   |               page.tsx
+|   |               
+|   +---hubs
+|   |   |   page.tsx
+|   |   |   
+|   |   \---[slug]
+|   |           page.tsx
+|   |           
+|   +---login
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   +---messages
+|   |   |   page.tsx
+|   |   |   
+|   |   \---[id]
+|   |           page.tsx
+|   |           
+|   +---notifications
+|   |       page.tsx
+|   |       
+|   +---privacy
+|   |       page.tsx
+|   |       
+|   +---reels
+|   |       page.tsx
+|   |       
+|   +---register
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   +---reset-password
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   +---saved
+|   |       page.tsx
+|   |       
+|   +---search
+|   |       page.tsx
+|   |       
+|   +---settings
+|   |       page.tsx
+|   |       
+|   +---terms
+|   |       page.tsx
+|   |       
+|   +---u
+|   |   \---[handle]
+|   |           page.tsx
+|   |           
+|   +---verify-email
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   \---verify-otp
+|           page.tsx
+|           
++---components
+|   |   AccountData.tsx
+|   |   AppShell.tsx
+|   |   Avatar.tsx
+|   |   BlockedAccounts.tsx
+|   |   CloseFriendsModal.tsx
+|   |   Discover.tsx
+|   |   DoubleTapLike.tsx
+|   |   EditProfileModal.tsx
+|   |   EmojiPicker.tsx
+|   |   Feed.tsx
+|   |   GifPicker.tsx
+|   |   HubDetail.tsx
+|   |   Hubs.tsx
+|   |   HubSwitcher.tsx
+|   |   HubUI.tsx
+|   |   Landing.module.css
+|   |   Landing.tsx
+|   |   LegalPage.tsx
+|   |   LikesModal.tsx
+|   |   Logo.tsx
+|   |   Messages.tsx
+|   |   NewPostChooser.tsx
+|   |   Notifications.tsx
+|   |   PasswordInput.tsx
+|   |   PostCard.tsx
+|   |   PostDetailModal.tsx
+|   |   PostGrid.tsx
+|   |   ProfileView.tsx
+|   |   Reels.tsx
+|   |   ReportBlockMenu.tsx
+|   |   RollArchive.tsx
+|   |   Saved.tsx
+|   |   Search.tsx
+|   |   Settings.tsx
+|   |   ShareSheet.tsx
+|   |   Skeletons.tsx
+|   |   StoriesBar.tsx
+|   |   TagPicker.tsx
+|   |   ThemeProvider.tsx
+|   |   ThemeToggle.tsx
+|   |   UserListModal.tsx
+|   |   VerifyBanner.tsx
+|   |   
+|   +---connection
+|   |       ConnectionCompanies.tsx
+|   |       ConnectionCompany.tsx
+|   |       ConnectionEvents.tsx
+|   |       ConnectionFeed.tsx
+|   |       ConnectionJobs.tsx
+|   |       ConnectionNetwork.tsx
+|   |       ProProfileView.tsx
+|   |       
+|   +---dev
+|   |       DevHome.tsx
+|   |       DevProfile.tsx
+|   |       RepoCode.tsx
+|   |       RepoCommits.tsx
+|   |       RepoIssues.tsx
+|   |       RepoPulls.tsx
+|   |       RepoReleases.tsx
+|   |       RepoUpload.tsx
+|   |       RepoView.tsx
+|   |       
+|   +---game
+|   |       GameHome.tsx
+|   |       GameParty.tsx
+|   |       GameServerView.tsx
+|   |       
+|   \---hubdesign
+|           hubdesign-extras.css
+|           hubdesign-professional-dark.css
+|           hubdesign-social.css
+|           hubdesign.css
+|           HubShell.tsx
+|           images.ts
+|           parts.tsx
+|           
++---lib
+|       age.ts
+|       auth.ts
+|       blocks.ts
+|       cloudinaryCleanup.ts
+|       cloudinaryDirectUpload.ts
+|       cloudinaryLoader.ts
+|       cloudinaryUrl.ts
+|       connections.ts
+|       dev.ts
+|       email.ts
+|       gridPost.ts
+|       hub.ts
+|       hubClient.ts
+|       hubs.ts
+|       mediaUrl.ts
+|       moderation.ts
+|       notifications.ts
+|       otp.ts
+|       password.ts
+|       prisma.ts
+|       rateLimit.ts
+|       reports.ts
+|       rolls.ts
+|       site.ts
+|       storage.ts
+|       timeAgo.ts
+|       tokens.ts
+|       typing.ts
+|       useHub.ts
+|       verification.ts
+|       verified.ts
+|       
+\---types
+        next-auth.d.ts
+        
+Folder PATH listing
+Volume serial number is C806-D6E5
+C:\USERS\WELL\DESKTOP\EMECT\EMECT-APP\UI
+    App.tsx
+    index.css
+    package.json
+    
+No subfolders exist 
+
+Folder PATH listing
+Volume serial number is C806-D6E5
+C:\USERS\WELL\DESKTOP\EMECT\EMECT-APP\PRISMA
+|   delete-demo-users.js
+|   schema.prisma
+|   seed.ts
+|   
+\---migrations
+    |   migration_lock.toml
+    |   
+    +---20260912072543_init
+    |       migration.sql
+    |       
+    +---20260912140000_add_reshare
+    |       migration.sql
+    |       
+    +---20260915120000_stories_dms_reels
+    |       migration.sql
+    |       
+    +---20260916090000_groups_notifications
+    |       migration.sql
+    |       
+    +---20260917100000_avatars_banners_tags
+    |       migration.sql
+    |       
+    +---20260918110000_bio
+    |       migration.sql
+    |       
+    +---20260920120000_story_video_and_share
+    |       migration.sql
+    |       
+    +---20260926130000_message_reply_reactions
+    |       migration.sql
+    |       
+    +---20260929100000_carousels_tagging_saved_close_friends
+    |       migration.sql
+    |       
+    +---20261003120000_perf_indexes
+    |       migration.sql
+    |       
+    +---20261004120000_post_location
+    |       migration.sql
+    |       
+    +---20261017120000_drop_post_coordinates
+    |       migration.sql
+    |       
+    +---20261018100000_safety_and_email_tokens
+    |       migration.sql
+    |       
+    +---20261021120000_hubs
+    |       migration.sql
+    |       
+    +---20261022100000_email_otp
+    |       migration.sql
+    |       
+    +---20261024120000_hub_inboxes
+    |       migration.sql
+    |       
+    +---20261025120000_pro_events
+    |       migration.sql
+    |       
+    +---20261126120000_cascade_user_data
+    |       migration.sql
+    |       
+    \---20261126130000_terms_accepted
+            migration.sql
+            
+Folder PATH listing
+Volume serial number is C806-D6E5
+C:\USERS\WELL\DESKTOP\EMECT\EMECT-APP\DOCS
+    DATA-MAP-AND-BREACH-PLAN.md
+    
+No subfolders exist 
+
+Folder PATH listing
+Volume serial number is C806-D6E5
+C:\USERS\WELL\DESKTOP\EMECT\EMECT-APP\PUBLIC
+    email-logo.png
+    og-image.png
+    
+No subfolders exist 
+

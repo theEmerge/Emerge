@@ -12,6 +12,7 @@ export async function deletePostCascade(postId: string) {
     prisma.postTag.deleteMany({ where: { postId } }),
     prisma.saved.deleteMany({ where: { postId } }),
     prisma.postImage.deleteMany({ where: { postId } }),
+    prisma.postHashtag.deleteMany({ where: { postId } }),
     prisma.post.delete({ where: { id: postId } }),
   ]);
 }

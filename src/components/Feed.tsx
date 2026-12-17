@@ -11,6 +11,7 @@ import AppShell from "./AppShell";
 import StoriesBar from "./StoriesBar";
 import LikesModal from "./LikesModal";
 import TagPicker, { TagUser } from "./TagPicker";
+import TopicPicker from "./TopicPicker";
 import { HubWelcome, HubStats } from "./HubUI";
 import { HdAvatar, Icon } from "./hubdesign/parts";
 
@@ -32,12 +33,28 @@ function dayLabel(iso: string) {
 export default function Feed() {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPostsBase] = useState<Post[]>([]);
   const [communities, setCommunities] = useState<Community[]>([]);
   const [people, setPeople] = useState<Person[]>([]);
   const [locationText, setLocationText] = useState("");
   const [followed, setFollowed] = useState<Record<string, boolean>>({});
-  const [activeChip, setActiveChip] = useState<string>("following"); // "following" or a community id
+  const [activeChip, setActiveChip] = useState<string>("following"); // "following", "topics", "tag:<name>" or a community id
+  // Hashtag customisation: the topics this person follows, and the posts
+  // for the Topics / single-#tag views (fetched on demand, newest first).
+  const [followedTags, setFollowedTags] = useState<string[]>([]);
+  const [showTopicPicker, setShowTopicPicker] = useState(false);
+  const [topicPosts, setTopicPosts] = useState<Post[]>([]);
+  const [topicCursor, setTopicCursor] = useState<string | null>(null);
+  const [topicLoading, setTopicLoading] = useState(false);
+  const isTopicView = activeChip === "topics" || activeChip.startsWith("tag:");
+  const topicQuery = activeChip === "topics" ? "tab=topics" : activeChip.startsWith("tag:") ? `tag=${encodeURIComponent(activeChip.slice(4))}` : "";
+  // Likes, saves, deletes etc. must update whichever list is on screen, so
+  // item-level changes go to both the main feed and the topic list. Loading
+  // a page and adding a brand-new post use setPostsBase (main list only).
+  const setPosts = useCallback((updater: (prev: Post[]) => Post[]) => {
+    setPostsBase(updater);
+    setTopicPosts(updater);
+  }, []);
   const [loading, setLoading] = useState(true);
   const [greeting, setGreeting] = useState("Welcome back");
   // Filled in after mount: the server and the browser format dates differently
@@ -85,15 +102,27 @@ export default function Feed() {
       .then((r) => r.json())
       .then((d) => setCommunities(d.communities || []))
       .catch(() => {});
+    fetch("/api/hashtags")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setFollowedTags(d.following || []))
+      .catch(() => {});
     fetch("/api/users/suggestions")
       .then((r) => r.json())
       .then((d) => setPeople(d.users || []))
       .catch(() => {});
     try {
       const feedRes = await fetch("/api/feed");
-      const feedData = await feedRes.json();
-      setPosts(feedData.posts || []);
-      setFeedCursor(feedData.nextCursor ?? null);
+      // A failed request can come back with an empty body, so check the
+      // status before parsing instead of letting .json() throw.
+      const feedData = feedRes.ok ? await feedRes.json().catch(() => null) : null;
+      if (feedData) {
+        setPostsBase(feedData.posts || []);
+        setFeedCursor(feedData.nextCursor ?? null);
+      } else {
+        console.error("Could not load the feed (status " + feedRes.status + ")");
+      }
+    } catch (err) {
+      console.error("Could not load the feed", err);
     } finally {
       setLoading(false);
     }
@@ -104,9 +133,13 @@ export default function Feed() {
     setLoadingMore(true);
     try {
       const res = await fetch(`/api/feed?cursor=${encodeURIComponent(feedCursor)}`);
-      const data = await res.json();
-      setPosts((prev) => [...prev, ...(data.posts || [])]);
-      setFeedCursor(data.nextCursor ?? null);
+      const data = res.ok ? await res.json().catch(() => null) : null;
+      if (data) {
+        setPostsBase((prev) => [...prev, ...(data.posts || [])]);
+        setFeedCursor(data.nextCursor ?? null);
+      }
+    } catch (err) {
+      console.error("Could not load more posts", err);
     } finally {
       setLoadingMore(false);
     }
@@ -115,6 +148,50 @@ export default function Feed() {
   useEffect(() => {
     loadFeed();
   }, [loadFeed]);
+
+  // Topics / #tag views load their own list whenever the chip changes.
+  useEffect(() => {
+    if (!topicQuery) return;
+    let cancelled = false;
+    setTopicLoading(true);
+    setTopicPosts([]);
+    fetch(`/api/feed?${topicQuery}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return;
+        setTopicPosts(d.posts || []);
+        setTopicCursor(d.nextCursor ?? null);
+      })
+      .catch(() => {})
+      .finally(() => !cancelled && setTopicLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [topicQuery]);
+
+  async function loadMoreTopic() {
+    if (!topicCursor || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const res = await fetch(`/api/feed?${topicQuery}&cursor=${encodeURIComponent(topicCursor)}`);
+      const data = res.ok ? await res.json().catch(() => null) : null;
+      if (data) {
+        setTopicPosts((prev) => [...prev, ...(data.posts || [])]);
+        setTopicCursor(data.nextCursor ?? null);
+      }
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
+  // Following or unfollowing a topic changes what the default feed
+  // includes, so refresh it; leave a view whose tag was just unfollowed.
+  function onTopicsChanged(next: string[]) {
+    setFollowedTags(next);
+    if (activeChip.startsWith("tag:") && !next.includes(activeChip.slice(4))) setActiveChip("following");
+    if (activeChip === "topics" && next.length === 0) setActiveChip("following");
+    loadFeed();
+  }
 
   function startPost() {
     textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -130,10 +207,11 @@ export default function Feed() {
 
   const joinedCommunities = communities.filter((c) => c.joined);
 
-  const visiblePosts =
-    activeChip === "following"
-      ? posts
-      : posts.filter((p) => p.community?.id === activeChip);
+  const visiblePosts = isTopicView
+    ? topicPosts
+    : activeChip === "following"
+    ? posts
+    : posts.filter((p) => p.community?.id === activeChip);
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files || []);
@@ -258,7 +336,7 @@ export default function Feed() {
         return;
       }
       const post: Post = await res.json();
-      setPosts((prev) => [{ ...post, type: "post" }, ...prev]);
+      setPostsBase((prev) => [{ ...post, type: "post" }, ...prev]);
       setDraftText("");
       setTaggedUsers([]);
       setLocationText("");
@@ -362,7 +440,12 @@ export default function Feed() {
   let lastDay: string | null = null;
   const topCommunity = communities.length ? [...communities].sort((x, y) => y.memberCount - x.memberCount)[0] : null;
 
-  const chipTabs = [{ id: "following", label: "Following" }, ...joinedCommunities.map((c) => ({ id: c.id, label: c.name }))];
+  const chipTabs = [
+    { id: "following", label: "Following" },
+    ...(followedTags.length > 0 ? [{ id: "topics", label: "Topics" }] : []),
+    ...joinedCommunities.map((c) => ({ id: c.id, label: c.name })),
+    ...followedTags.slice(0, 8).map((t) => ({ id: "tag:" + t, label: "#" + t })),
+  ];
   const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
   return (
@@ -402,7 +485,11 @@ export default function Feed() {
                 {t.label}
               </button>
             ))}
+            <button className="hd-chip hd-chip-add" onClick={() => setShowTopicPicker(true)} aria-label="Choose topics for your feed">
+              + Topics
+            </button>
           </div>
+          {showTopicPicker && <TopicPicker onClose={() => setShowTopicPicker(false)} onChange={onTopicsChanged} />}
 
             <div className="hd-feed-card hd-composer">
               {joinedCommunities.length > 0 && (
@@ -545,7 +632,7 @@ export default function Feed() {
 
 
           {loading && <FeedSkeleton />}
-          {!loading && visiblePosts.length === 0 && (
+          {!loading && !isTopicView && visiblePosts.length === 0 && (
             <div className="hd-feed-card" style={{ textAlign: "center", padding: 36 }}>
               <p className="hd-eyebrow">All quiet</p>
               <h3 style={{ margin: "6px 0 8px", fontFamily: "Manrope, sans-serif", fontSize: 20 }}>Nothing here yet</h3>
@@ -599,8 +686,19 @@ export default function Feed() {
             })}
 
 
-          {!loading && feedCursor && activeChip === "following" && (
+          {isTopicView && topicLoading && <FeedSkeleton />}
+          {isTopicView && !topicLoading && topicPosts.length === 0 && (
+            <div className="ap-loading">
+              {activeChip === "topics" ? "Nothing from your topics yet. New posts with those hashtags will appear here." : "No posts with this hashtag yet."}
+            </div>
+          )}
+          {!loading && !isTopicView && feedCursor && activeChip === "following" && (
             <button className="hd-load-more" onClick={loadMorePosts} disabled={loadingMore}>
+              {loadingMore ? "Loading…" : "Load more"}
+            </button>
+          )}
+          {isTopicView && !topicLoading && topicCursor && (
+            <button className="hd-load-more" onClick={loadMoreTopic} disabled={loadingMore}>
               {loadingMore ? "Loading…" : "Load more"}
             </button>
           )}
@@ -665,7 +763,7 @@ export default function Feed() {
             </div>
           )}
 
-          <footer className="hd-rail-footer">About · Help · Privacy · Terms<br />© 2026 Emerge</footer>
+          <footer className="hd-rail-footer"><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><br />© 2026 Emect</footer>
         </aside>
       </section>
 

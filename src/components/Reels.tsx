@@ -1,4 +1,5 @@
 "use client";
+import HashtagText from "./HashtagText";
 import { useKeyedDoubleTap, HeartBurst } from "./DoubleTapLike";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useSession } from "next-auth/react";
@@ -20,6 +21,7 @@ type Reel = {
   createdAt: string;
   user: { id: string; name: string; handle: string; avatarUrl: string | null };
   tags: TagUser[];
+  hashtags?: string[];
   commentCount: number;
   liked: boolean;
   likeCount: number | null;
@@ -38,6 +40,11 @@ export default function Reels() {
   const searchParams = useSearchParams();
   const [reels, setReels] = useState<Reel[]>([]);
   const [loading, setLoading] = useState(true);
+  // "all" = every reel, newest first (untagged ones included);
+  // "mine" = only reels with a hashtag you follow; a #tag from the URL
+  // (?tag=travel) shows just that topic.
+  const [tab, setTab] = useState<"all" | "mine">("all");
+  const tagParam = searchParams.get("tag");
   const [cursor, setCursor] = useState<string | null>(null);
   const [muted, setMuted] = useState(true);
   const [pausedIds, setPausedIds] = useState<Set<string>>(new Set());
@@ -57,15 +64,28 @@ export default function Reels() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
+  const feedQuery = useCallback(
+    (extra?: string) => {
+      const p = new URLSearchParams();
+      if (tagParam) p.set("tag", tagParam);
+      else if (tab === "mine") p.set("tab", "mine");
+      if (extra) p.set("cursor", extra);
+      const q = p.toString();
+      return "/api/reels" + (q ? "?" + q : "");
+    },
+    [tab, tagParam]
+  );
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/reels");
+    setLoading(true);
+    const res = await fetch(feedQuery());
     if (res.ok) {
       const data = await res.json();
       setReels(data.reels || []);
       setCursor(data.nextCursor ?? null);
     }
     setLoading(false);
-  }, []);
+  }, [feedQuery]);
 
   useEffect(() => {
     load();
@@ -121,7 +141,7 @@ export default function Reels() {
 
   async function loadMore() {
     if (!cursor) return;
-    const res = await fetch(`/api/reels?cursor=${encodeURIComponent(cursor)}`);
+    const res = await fetch(feedQuery(cursor));
     if (res.ok) {
       const data = await res.json();
       setReels((prev) => [...prev, ...(data.reels || [])]);
@@ -274,8 +294,21 @@ export default function Reels() {
         {uploadError && <div className="ig-reels-upload-error">{uploadError}</div>}
 
         {loading && <div className="ap-loading">Loading reels…</div>}
+        {!tagParam && (
+          <div className="hd-chip-row" role="tablist" aria-label="Reels source" style={{ position: "absolute", top: 8, left: 8, zIndex: 5 }}>
+            <button role="tab" aria-selected={tab === "all"} className={"hd-chip" + (tab === "all" ? " hd-on" : "")} onClick={() => setTab("all")}>All</button>
+            <button role="tab" aria-selected={tab === "mine"} className={"hd-chip" + (tab === "mine" ? " hd-on" : "")} onClick={() => setTab("mine")}>My topics</button>
+          </div>
+        )}
+        {tagParam && (
+          <div className="ig-reels-upload-error" style={{ color: "var(--text-dim)" }}>Reels tagged #{tagParam}</div>
+        )}
         {!loading && reels.length === 0 && (
-          <div className="ap-loading">No reels yet - tap + to post one.</div>
+          <div className="ap-loading">
+            {tab === "mine" && !tagParam
+              ? "No reels from your topics yet. Follow topics from the Home feed to fill this tab."
+              : "No reels yet - tap + to post one."}
+          </div>
         )}
 
         <button className="ig-reels-arrow up" onClick={() => scrollByOne(-1)} aria-label="Previous reel">
@@ -330,7 +363,7 @@ export default function Reels() {
                     ))}
                   </div>
                 )}
-                {reel.text && <p className="ig-reel-caption">{reel.text}</p>}
+                {reel.text && <p className="ig-reel-caption"><HashtagText text={reel.text} /></p>}
               </div>
 
               <div className="ig-reel-actions">

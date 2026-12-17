@@ -6,6 +6,7 @@ import Link from "next/link";
 import ReportBlockMenu from "./ReportBlockMenu";
 import { Heart, MessageCircle, Repeat2, Send, Bookmark, ThumbsUp, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import Avatar from "./Avatar";
+import HashtagText from "./HashtagText";
 
 export type CommunityRef = { id: string; name: string; slug: string } | null;
 export type UserRef = { id: string; name: string; handle: string; avatarUrl: string | null };
@@ -21,6 +22,7 @@ export type FeedPost = {
   user: UserRef;
   community: CommunityRef;
   tags: PostTagRef[];
+  hashtags?: string[];
   commentCount: number;
   helpfulCount: number | null;
   liked: boolean;
@@ -164,7 +166,7 @@ function PostCard({ post, meId, priority, onLike, onSave, onReshare, onDelete, o
           <HeartBurst n={burst} />
           <Image
             src={post.images[slide] || post.images[0]}
-            alt="post"
+            alt={post.text ? `Photo by ${post.user.name}: ${post.text.slice(0, 100)}` : `Photo by ${post.user.name}`}
             width={1200}
             height={900}
             sizes="(max-width: 700px) 100vw, 700px"
@@ -245,7 +247,7 @@ function PostCard({ post, meId, priority, onLike, onSave, onReshare, onDelete, o
           <Link href={`/u/${post.user.handle}`} className="ig-name-link">
             <span className="ig-post-caption-name">{post.user.name}</span>
           </Link>{" "}
-          {post.text}
+          <HashtagText text={post.text} />
         </p>
       )}
 

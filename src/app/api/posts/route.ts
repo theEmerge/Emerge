@@ -7,6 +7,7 @@ import { claimNextFrame } from "@/lib/rolls";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { notify } from "@/lib/notifications";
 import { requireVerifiedEmail } from "@/lib/verified";
+import { attachHashtags, extractHashtags } from "@/lib/hashtags";
 
 const validCloudinaryUrl = isOwnMediaUrl;
 
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
   // The client uploads media first via POST /api/uploads (which re-encodes
   // images / passes through video, and stores it in S3-compatible storage)
   // and sends us the resulting URL. This route never touches raw bytes.
-  const { text, imageUrl, images, communityId, isReel, videoUrl, taggedUserIds, positionedTags, location } = await req.json().catch(() => ({}));
+  const { text, imageUrl, images, communityId, isReel, videoUrl, taggedUserIds, positionedTags, location, hashtags: extraHashtags } = await req.json().catch(() => ({}));
   if (text !== undefined && text !== null && (typeof text !== "string" || text.length > 5000)) {
     return NextResponse.json({ error: "invalid_text" }, { status: 400 });
   }
@@ -161,6 +162,20 @@ export async function POST(req: Request) {
     tags = taggedUsers;
   }
 
+  // Hashtags: every #tag in the caption, plus any the composer sent
+  // explicitly. Applies to reels too (their caption is `text`). A post
+  // with none of these is simply untagged and stays purely chronological.
+  let hashtags: string[] = [];
+  try {
+    hashtags = await attachHashtags(post.id, [
+      ...extractHashtags(post.text),
+      ...(Array.isArray(extraHashtags) ? extraHashtags.slice(0, 10) : []),
+    ]);
+  } catch (err) {
+    // Never fail the post itself because tagging hiccuped.
+    console.error("[api/posts] hashtags failed:", err);
+  }
+
   return NextResponse.json({
     id: post.id,
     text: post.text,
@@ -174,6 +189,7 @@ export async function POST(req: Request) {
     user: post.user,
     community: post.community,
     tags,
+    hashtags,
     commentCount: 0,
     helpfulCount: 0,
     liked: false,

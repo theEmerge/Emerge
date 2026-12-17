@@ -13,3 +13,7 @@ next-env.d.ts
 .netlify/
 .DS_Store
 npm-debug.log*
+
+# Lighthouse reports and TypeScript build cache
+*.report.html
+tsconfig.tsbuildinfo

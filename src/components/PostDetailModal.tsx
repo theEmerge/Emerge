@@ -1,4 +1,5 @@
 "use client";
+import HashtagText from "./HashtagText";
 import { useSession } from "next-auth/react";
 import ReportBlockMenu from "./ReportBlockMenu";
 import { useEffect, useState } from "react";
@@ -204,7 +205,7 @@ export default function PostDetailModal({
               <Link href={`/u/${post.user.handle}`} className="ig-name-link">
                 <span className="ig-post-caption-name">{post.user.name}</span>
               </Link>{" "}
-              {post.text}
+              <HashtagText text={post.text} />
             </p>
           )}
 
